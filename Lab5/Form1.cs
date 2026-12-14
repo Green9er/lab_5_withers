@@ -6,10 +6,10 @@ namespace Lab5
         {
             InitializeComponent();
         }
-        /* Name:
-         * Date: November 2025
+        /* Name: Hayden withers
+         * Date: December 14th
          * This program rolls one dice or calculates mark stats.
-         * Link to your repo in GitHub: 
+         * Link to your repo in GitHub: https://github.com/Green9er/lab_5_withers.git 
          * */
 
         //class-level random object
@@ -17,26 +17,35 @@ namespace Lab5
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            //select one roll radiobutton
+            radOneRoll.Checked= true;
 
-            //add your name to end of form title
-
+            this.Name +=" Hayden Withers";
         } // end form load
 
         private void btnClear_Click(object sender, EventArgs e)
         {
-            //call the function
+            clearOneRoll(); 
         }
 
         private void btnReset_Click(object sender, EventArgs e)
         {
-            //call the function
+            clearStats();
 
         }
 
         private void btnRollDice_Click(object sender, EventArgs e)
         {
             int dice1, dice2;
+
+            dice1 = RollDice();
+            dice2 = RollDice();
+
+            lblDice1.Text = dice1.ToString();
+            lblDice2.Text = dice2.ToString();
+
+            lblRollName.Text = getName(dice1 + dice2);
+
+
             //call ftn RollDice, placing returned number into integers
 
             //place integers into labels
@@ -51,20 +60,38 @@ namespace Lab5
         *  Sent: nothing
         *  Return: nothing
         *  Clear the labels */
-
+        private void clearOneRoll()
+        {
+            lblDice1.Text = "";
+            lblDice2.Text = "";
+            lblRollName.Text = "";
+        }
 
         /* Name: ClearStats
         *  Sent: nothing
         *  Return: nothing
         *  Reset nud to minimum value, chkbox unselected, 
         *  clear labels and listbox */
+        private void clearStats()
+        {
+            nudNumber.Value = 0;
+            lblPass.Text = "";
+            lblFail.Text = "";
+            lblAverage.Text = "";
+            lstMarks.Items.Clear();
+        }
+
 
 
         /* Name: RollDice
         * Sent: nothing
         * Return: integer (1-6)
         * Simulates rolling one dice */
-
+        private int RollDice()
+        {
+            int dice = rand.Next(1, 7);
+            return dice;
+        }
 
         /* Name: GetName
         * Sent: 1 integer (total of dice1 and dice2) 
@@ -79,6 +106,45 @@ namespace Lab5
         *        11 = Yo-leven
         *        12 = Boxcars
         * Anything else = No special name*/
+        private string getName(int Total)
+        {
+            string name = "";
+
+            switch (Total)
+            {
+                case 2:
+                    name = "snake eyes";
+                    break;
+
+                case 3:
+                    name = "litte joe";
+                    break;
+
+                case 5:
+                    name = "fever";
+                    break;
+
+                case 7:
+                    name = "most common";
+                    break;
+
+                case 9:
+                    name = "center field";
+                    break;
+
+                case 11:
+                    name = "yo-leven";
+                    break;
+
+                case 12:
+                    name = "boxcars";
+                    break;
+
+            }
+            return name;
+
+        }
+
 
         private void btnSwapNumbers_Click(object sender, EventArgs e)
         {
@@ -116,6 +182,22 @@ namespace Lab5
             // Format average always showing 2 decimal places 
 
         } // end Generate click
+
+        private void radOneRoll_CheckedChanged(object sender, EventArgs e)
+        {
+            if (radOneRoll.Checked == true)
+            {
+                grpMarkStats.Visible = false;
+                grpOneRoll.Visible = true;
+                clearOneRoll();
+            }
+            else
+            {
+                grpMarkStats.Visible = true;
+                grpOneRoll.Visible = false;
+                clearStats();
+            }
+        }
 
         /* Name: CalcStats
         * Sent: array and 2 integers
